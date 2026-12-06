@@ -17,8 +17,8 @@ async function checkAssets(request) {
     ["images/victory.gif", /image\/gif/],
     ["images/victory-meme.jpg", /image\/jpeg/],
     ["images/timeout.jpg", /image\/jpeg/],
-    ["audio/five-minutes.mp3", /audio\/mpeg/],
-    ["audio/one-minute.mp3", /audio\/mpeg/],
+    ["audio/five-minutes.mp3", /^audio\/(?:mpeg|mp3)\b/i],
+    ["audio/one-minute.mp3", /^audio\/(?:mpeg|mp3)\b/i],
   ];
   for (const [file, mimeType] of files) {
     const response = await request.get(new URL(file, site).href);
@@ -32,6 +32,17 @@ async function checkAssets(request) {
 
 async function desktop(page) {
   await checkAssets(page.request);
+  const durations = await page.evaluate(async () => {
+    const decoder = new OfflineAudioContext(1, 1, 44100);
+    const files = ["audio/five-minutes.mp3", "audio/one-minute.mp3"];
+    return Promise.all(files.map(async file => {
+      const response = await fetch(file);
+      const track = await decoder.decodeAudioData(await response.arrayBuffer());
+      return track.duration;
+    }));
+  });
+  assert.ok(durations.every(seconds => seconds > 0));
+  console.log("Chrome decoded both warning sounds. Durations in seconds:", durations);
   assert.equal(await page.locator("#time-left").innerText(), "20:00");
   assert.equal(await page.locator("#minimum-moves").innerText(), "7");
   assert.ok(await peg(page, "A").isDisabled());
@@ -55,7 +66,11 @@ async function desktop(page) {
   console.log("Desktop: seven legal moves, seven history entries, victory and its images verified.");
 
   // Advance the browser clock while keeping the victory dialog open.
-  await page.clock.fastForward(20 * 60 * 1000);
+  await page.clock.fastForward(15 * 60 * 1000);
+  assert.ok(await page.locator("#warn-five").isVisible());
+  await page.clock.fastForward(4 * 60 * 1000);
+  assert.ok(await page.locator("#warn-one").isVisible());
+  await page.clock.fastForward(60 * 1000);
   await page.locator("#challenge-summary[open]").waitFor();
   assert.equal(await page.locator("#time-left").innerText(), "00:00");
   assert.equal(await page.locator("#puzzle-victory[open]").count(), 0);
