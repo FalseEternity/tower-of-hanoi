@@ -1,0 +1,36 @@
+name: Check public Hanoi game
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check out the test script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/check-pages.cjs
+          sparse-checkout-cone-mode: false
+
+      - name: Install the browser test dependency
+        run: npm install --prefix "$RUNNER_TEMP/hanoi-browser" --no-audit --no-fund --no-save playwright-core@1.56.1
+
+      - name: Test the published game in Chrome
+        env:
+          NODE_PATH: ${{ runner.temp }}/hanoi-browser/node_modules
+          HANOI_SCREENSHOTS: ${{ runner.temp }}/hanoi-evidence
+        run: node .github/scripts/check-pages.cjs
+
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanoi-public-browser-evidence
+          path: ${{ runner.temp }}/hanoi-evidence/
+          if-no-files-found: warn
