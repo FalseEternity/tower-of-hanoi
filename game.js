@@ -307,6 +307,37 @@ const warnOne = document.getElementById("warn-one");
 const fiveMinuteSound = new Audio("./audio/five-minutes.mp3");
 const oneMinuteSound = new Audio("./audio/one-minute.mp3");
 
+const bgmAudio = document.getElementById("bgm-audio");
+const bgmToggle = document.getElementById("bgm-toggle");
+const bgmState = document.getElementById("bgm-state");
+const bgmMessage = document.getElementById("bgm-message");
+bgmAudio.volume = 0.3;
+
+function updateBgmSwitch() {
+  bgmToggle.setAttribute("aria-checked", String(!bgmAudio.paused));
+  bgmState.textContent = bgmAudio.paused ? "Off" : "On";
+}
+
+bgmAudio.addEventListener("play", updateBgmSwitch);
+bgmAudio.addEventListener("pause", updateBgmSwitch);
+bgmToggle.addEventListener("click", async () => {
+  bgmMessage.textContent = "";
+  if (!bgmAudio.paused) {
+    bgmAudio.pause();
+    return;
+  }
+
+  try {
+    if (bgmAudio.error) bgmAudio.load();
+    await bgmAudio.play();
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    bgmAudio.pause();
+    updateBgmSwitch();
+    bgmMessage.textContent = "Music could not play. Try switching BGM on again.";
+  }
+});
+
 function updateWarning(label, sound, show) {
   if (show && label.hidden) {
     sound.play().catch(error => console.warn("Warning sound:", error));
@@ -331,6 +362,8 @@ startButton.addEventListener("click", () => {
 
     if (seconds === 0) {
       clearInterval(clockId);
+      bgmAudio.pause();
+      bgmToggle.disabled = true;
       pauseLesson();
       controls.disabled = true;
       updatePuzzleActions();

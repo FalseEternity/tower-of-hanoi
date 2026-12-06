@@ -29,6 +29,39 @@ h1 { margin: 0; font-size: clamp(2.3rem, 7vw, 4.7rem); letter-spacing: -.055em; 
   font-size: 1.35rem;
   font-variant-numeric: tabular-nums;
 }
+.timer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: 1rem 0;
+}
+.timer-row p, #bgm-message:empty { margin: 0; }
+#bgm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border: 1px solid #537978;
+  border-radius: .8rem;
+  background: #f1faf9;
+  color: #204744;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+#bgm-state {
+  min-width: 2.8em;
+  padding: .12em .5em;
+  border-radius: 1em;
+  background: #dae6e4;
+  text-align: center;
+}
+#bgm-toggle[aria-checked="true"] #bgm-state { background: #216259; color: white; }
+#bgm-toggle:focus-visible { outline: 3px solid #244da4; outline-offset: 2px; }
+#bgm-toggle:disabled { opacity: .65; cursor: default; }
 #warn-five, #warn-one {
   margin: 0 0 1rem;
   padding: 0.7rem 1rem;
