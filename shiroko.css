@@ -1,0 +1,57 @@
+:root {
+  --glass-opacity: 0.79;
+  background-color: #393644;
+}
+
+body {
+  display: flow-root;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./images/shiroko-background.jpg") 72% center / cover no-repeat;
+}
+
+main {
+  width: min(47%, 49rem);
+  margin: clamp(1rem, 4vh, 3rem) clamp(1rem, 2vw, 3rem) 2rem auto;
+  padding: clamp(1rem, 2.2vw, 2.25rem);
+  background-color: rgb(246 251 252 / var(--glass-opacity));
+  border: 1px solid rgb(255 255 255 / 68%);
+  border-radius: 1.5rem;
+  box-shadow: 0 1rem 3.5rem rgb(17 25 47 / 20%), inset 0 1px rgb(255 255 255 / 55%);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+
+#challenge-controls {
+  min-inline-size: 0;
+  margin-inline: 0;
+  border: 1px solid rgb(59 87 104 / 28%);
+  border-radius: 0.85rem;
+}
+
+#board {
+  background-color: rgb(255 255 255 / 44%);
+  border-color: rgb(91 129 143 / 32%);
+}
+
+@media (max-width: 52rem) {
+  body::before {
+    background:
+      linear-gradient(transparent 45%, #393644 78%),
+      url("./images/shiroko-background.jpg") 40% top / auto max(78svh, 56.25vw) no-repeat,
+      #393644;
+  }
+
+  main {
+    width: calc(100% - 1.5rem);
+    margin: clamp(8rem, 35svh, 22rem) auto 0.75rem;
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower of Hanoi: The 20-Minute Challenge!</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shiroko.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Tower of Hanoi</h1>
+    <p class="intro">Choose a difficulty, then start the 20-minute challenge.</p>
+    <div class="challenge-toolbar">
+      <div class="challenge-setup">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="3">3 disks</option>
+          <option value="4">4 disks</option>
+          <option value="5">5 disks</option>
+        </select>
+        <button type="button" id="start-challenge">Start Challenge</button>
+      </div>
+      <div id="puzzle-actions" role="group" aria-label="Puzzle actions">
+        <button type="button" id="restart" disabled>Restart Puzzle</button>
+        <button type="button" id="hint" aria-expanded="false" aria-controls="hint-panel" disabled>Hint</button>
+        <button type="button" id="undo" disabled>Undo</button>
+      </div>
+    </div>
+      <p>Time left: <strong id="time-left" role="timer">20:00</strong></p>
+      <p id="warn-five" role="status" hidden>5 minutes or less remaining.</p>
+      <p id="warn-one" role="alert" hidden><strong>Final minute! Finish your puzzle now.</strong></p>
+
+      <fieldset id="challenge-controls" disabled>
+          <legend>Game controls</legend>
+        <div class="puzzle-layout">
+          <div class="puzzle-stats">
+            <p>Moves: <span id="move-count">0</span></p>
+            <p>Minimum moves: <span id="minimum-moves"></span></p>
+          </div>
+          <p id="hint-panel" hidden>
+            <img src="./images/hint-guide.jpg" alt="">
+            <span class="hint-bubble" role="status"></span>
+          </p>
+          <div id="board" role="group" aria-label="Tower of Hanoi pegs"></div>
+          <p id="feedback" role="status">Three disks are stacked on peg A.</p>
+        </div>
+      <button type="button" id="prev-step">Previous</button>
+      <button type="button" id="next-step">Next solution step</button>
+      <button type="button" id="playback">Autoplay</button>
+      <p id="step-text" role="status"></p>
+      <h2>Move history</h2>
+      <ul id="move-history"></ul>
+      </fieldset>
+      <dialog id="puzzle-victory" aria-labelledby="victory-title">
+          <h2 id="victory-title">Puzzle solved!</h2>
+          <p id="victory-result"></p>
+
+          <img class="result-image" src="./images/victory.gif" alt="A little character celebrates.">
+          <img class="result-image" src="./images/victory-meme.jpg" alt="A plush doll gives you a thumbs-up.">
+
+          <form method="dialog">
+              <button type="submit">Back to board</button>
+          </form>
+      </dialog>
+      <dialog id="challenge-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Time's up!</h2>
+          <img class="result-image" src="./images/timeout.jpg" alt="A plush doll at a computer turns to look at you.">
+          <p>Puzzles completed: <strong id="summary-puzzles">0</strong></p>
+          <p>Levels cleared (disks): <strong id="summary-levels">None</strong></p>
+          <p>Total moves: <strong id="summary-moves">0</strong></p>
+          <p>Total hints used: <strong id="summary-hints">0</strong></p>
+
+          <form method="dialog">
+              <button type="submit">Close</button>
+          </form>
+      </dialog>
+  </main>
+</body>
+</html>

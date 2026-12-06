@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #212d30;
+  background: #f5f4ee;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 60rem; margin: clamp(2.5rem, 10vh, 7rem) auto; padding: 0 clamp(.8rem, 3vw, 2rem); }
+h1 { margin: 0; font-size: clamp(2.3rem, 7vw, 4.7rem); letter-spacing: -.055em; line-height: 1.1; }
+.intro, #feedback, #hint-panel { font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.5; }
+.challenge-toolbar, .challenge-setup, #puzzle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.challenge-toolbar {
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+#puzzle-actions {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+#time-left {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+#warn-five, #warn-one {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border-inline-start: 0.35rem solid;
+  border-radius: 0.45rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+#warn-five {
+  background-color: #ffdc65;
+  border-color: #a76a00;
+  color: #432e00;
+}
+#warn-one {
+  background-color: #aa2038;
+  border-color: #771329;
+  color: white;
+}
+main:has(> #warn-five:not([hidden])) #time-left { color: #754700; }
+main:has(> #warn-one:not([hidden])) #time-left { color: #a3142c; }
+.puzzle-layout {
+  container: puzzle / inline-size;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas:
+    "stats hint"
+    "hint-below hint-below"
+    "board board"
+    "feedback feedback";
+  column-gap: 1rem;
+}
+.puzzle-stats {
+  grid-area: stats;
+  align-self: center;
+}
+.puzzle-stats p { margin: 0.6rem 0; }
+#board {
+  grid-area: board;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 2vw, 1rem);
+  padding: clamp(.5rem, 2vw, 1.2rem); margin: 1rem 0 0;
+  border: 1px solid #d5d5c9; background: #fffef9; border-radius: 1rem;
+}
+.peg {
+  min-width: 0; padding: .45rem .15rem .8rem; border: 2px solid transparent;
+  border-radius: .6rem; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.peg:hover { background: #f4f5ee; }
+.peg[aria-pressed="true"] { border-color: #336758; background: #edf5ee; }
+.peg:focus-visible { outline: 3px solid #244da4; outline-offset: -3px; }
+.rack {
+  position: relative; height: clamp(8rem, 24vw, 13rem); display: flex; flex-direction: column-reverse;
+  align-items: center; justify-content: flex-start; border-bottom: .45rem solid #57625a;
+  width: 94%; margin: 0 auto .7rem;
+}
+.rack::before {
+  content: ""; position: absolute; bottom: 0; width: clamp(.35rem, 1vw, .7rem);
+  height: 84%; background: #9ba499; border-radius: .4rem .4rem 0 0;
+}
+.disk {
+  position: relative; display: grid; place-items: center; height: clamp(1.45rem, 4vw, 2.4rem);
+  border-radius: .4rem; color: white; font-weight: 700; box-shadow: inset 0 -2px #0002;
+}
+.disk-1 { width: 32%; background: #26754b; }
+.disk-2 { width: 48%; background: #76449a; }
+.disk-3 { width: 64%; background: #ad4147; }
+.disk-4 { width: 80%; background: #245c91; }
+.disk-5 { width: 96%; background: #92500e; }
+.peg-name { display: block; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 700; }
+.peg-role { font-size: .95rem; }
+#feedback { grid-area: feedback; margin: .9rem 0; }
+.peg[aria-pressed="true"] .disk:last-child {
+  outline: 3px solid #173f31;
+  outline-offset: 2px;
+  transform: translateY(-4px);
+  }
+  .result-image {
+    display: block;
+    max-width: 100%;
+    max-height: 24vh;
+    margin: 0.5rem auto;
+  }
+  #hint-panel:not([hidden]) {
+    grid-area: hint;
+    place-self: center end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0.4rem 0;
+  }
+
+  @container puzzle (max-width: 23rem) {
+    #hint-panel:not([hidden]) {
+      grid-area: hint-below;
+      justify-self: start;
+    }
+  }
+
+  #hint-panel img {
+    flex: none;
+    width: clamp(2.5rem, 12cqi, 4rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .hint-bubble {
+    position: relative;
+    padding: 10px 16px;
+    background: #eee6f5;
+    color: #392d45;
+    border-radius: 16px;
+  }
+
+  .hint-bubble::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: calc(50% - 7px);
+    border-block: 7px solid transparent;
+    border-right: 9px solid #eee6f5;
+  }
